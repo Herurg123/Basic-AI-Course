@@ -23,9 +23,10 @@ class M05L02ApprovedRecoveryTests(unittest.TestCase):
         probe, generation = self.text[1], self.text[3]
         self.assertIn("Знакомые действия можно пропустить", probe)
         self.assertIn("редактирование пока недоступно", probe)
-        self.assertIn("переходите к самостоятельному созданию в шаге 4", probe)
+        self.assertIn("переходите к шагу 3, а затем к самостоятельному созданию в шаге 4", probe)
         self.assertIn("подходит ли созданная картинка для первой публикации", generation)
-        self.assertIn("Сохраните собственный запрос и подходящую картинку", generation)
+        self.assertIn("Сохраните подходящую картинку на своём устройстве", generation)
+        self.assertIn("Оставьте собственный запрос в чате", generation)
         self.assertIn("эта работа остаётся тренировкой", generation)
 
     def test_source_and_help_boundary(self) -> None:
@@ -58,6 +59,45 @@ class M05L02ApprovedRecoveryTests(unittest.TestCase):
         self.assertIn("сохраните исходную картинку и запись", retry)
         self.assertIn("Ничего дополнительно отправлять в ИИ или писать в Stepik не нужно", reflection)
         self.assertIn("К прежним ответам в шагах 5 и 9 не возвращайтесь", reflection)
+
+    def test_recovery_includes_own_requirements_not_only_own_words(self) -> None:
+        generation, source = self.text[3], self.text[9]
+        self.assertIn("Просто переписать чужой запрос другими словами недостаточно", generation)
+        skip = source.split("Новая попытка нужна, если:", 1)[0]
+        reasons = source.split("Новая попытка нужна, если:", 1)[1]
+        self.assertIn("сами выбрали дополнительные требования, составили запрос", skip)
+        self.assertIn("вам подсказали, какие дополнительные требования выбрать", reasons)
+        self.assertIn("повторить первую задачу без чужого решения", reasons)
+
+    def test_service_failure_branches_and_b7_independence(self) -> None:
+        help_step, source = self.text[6], self.text[9]
+        self.assertIn("Сервис умеет делать выбранное изменение", help_step)
+        self.assertIn("Сейчас ни один доступный сервис не позволяет бесплатно изменять картинки", help_step)
+        self.assertIn("но именно выбранное вами изменение выполнить нельзя", help_step)
+        self.assertIn("не просто разовый сбой", source)
+        self.assertIn("Если не работает только редактирование", source)
+        self.assertIn("Но если вам ещё нужно самостоятельно создать подходящую картинку", source)
+        self.assertIn("сделайте сейчас хотя бы создание", source)
+        self.assertIn("картинку, а когда редактирование снова станет доступно, продолжите с шага 11", source)
+
+    def test_record_destination_before_questions_and_new_choices(self) -> None:
+        check, retry = self.text[8], self.text[10]
+        self.assertLess(check.index("Если ответ уже отправлен"), check.index("что в первой картинке мешало"))
+        self.assertIn("Если решите сделать ещё одно изменение, сами выберите его и запишите до помощи", check)
+        self.assertIn("Каждое новое изменение выбирайте сами и записывайте до помощи", retry)
+
+    def test_safety_and_real_edit_after_action(self) -> None:
+        generation_check, check, retry, reflection = self.text[4], self.text[8], self.text[10], self.text[11]
+        for stage in (generation_check, check, reflection):
+            self.assertIn("не проверили его безопасность до", stage)
+        self.assertIn("Если сервис вместо изменения вашей картинки создал похожую с нуля", retry)
+        self.assertIn("Если вторая картинка создана с нуля", reflection)
+        self.assertIn("Если новой передачи файла не было", reflection)
+
+    def test_previous_practice_is_real_link_not_promised_solution(self) -> None:
+        for i in (5, 10):
+            self.assertIn("https://stepik.org/lesson/2591724/step/3", self.text[i])
+            self.assertNotIn("разобранному примеру прошлого урока", self.text[i])
 
     def test_optional_form_has_no_preset_success(self) -> None:
         form = (ROOT / "05_assets/M05/M05-L02/M05-L02-A02.md").read_text(encoding="utf-8")
