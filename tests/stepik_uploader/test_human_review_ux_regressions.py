@@ -212,8 +212,9 @@ class HumanReviewUxRegressionTests(unittest.TestCase):
         m05_step = _section(m05, "Узнайте новое назначение и сами решите, что изменить")
         self.assertIn("пока ничего не редактируйте в ИИ-сервисе", m05_step)
         self.assertIn("помощь только с кнопками или другими действиями в интерфейсе", m05_step)
-        self.assertIn("она будет в следующем шаге", m05_step)
-        self.assertIn("Само редактирование начнётся после этого", m05_step)
+        self.assertIn("переходите к шагу 7", m05_step)
+        self.assertIn("Само редактирование начнётся в шаге 8", m05_step)
+        self.assertLess(m05_step.index("Запишите одно конкретное изменение"), m05_step.index("Там можно получить помощь"))
         self.assertNotIn("само редактирование будут **в следующем шаге**", m05_step)
         self.assertNotIn("Сама карточка останавливается", m05_step)
 
