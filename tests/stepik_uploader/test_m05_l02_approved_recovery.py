@@ -32,7 +32,7 @@ class M05L02ApprovedRecoveryTests(unittest.TestCase):
     def test_source_and_help_boundary(self) -> None:
         choice, help_step, edit = self.text[5:8]
         self.assertIn("Запишите одно конкретное изменение", choice)
-        self.assertIn("К этому шагу вы уже должны записать", help_step)
+        self.assertIn("Прежде чем просить помощи, запишите", help_step)
         self.assertIn("только после того, как сами решили и записали", help_step)
         self.assertIn("картинку из шага 4", edit)
         self.assertIn("а не картинку из технической пробы", edit)
@@ -55,7 +55,7 @@ class M05L02ApprovedRecoveryTests(unittest.TestCase):
         self.assertNotIn("маленький квадратный значок", source)
         self.assertIn("маленький квадратный значок", retry)
         self.assertIn("широкую картинку из шага 10", retry)
-        self.assertIn("третьей обязательной задачи", retry)
+        self.assertIn("начинать третью задачу не нужно", retry)
         self.assertIn("сохраните исходную картинку и запись", retry)
         self.assertIn("Ничего дополнительно отправлять в ИИ или писать в Stepik не нужно", reflection)
         self.assertIn("К прежним ответам в шагах 5 и 9 не возвращайтесь", reflection)
@@ -135,6 +135,37 @@ class M05L02ApprovedRecoveryTests(unittest.TestCase):
         self.assertIn("Не отменяйте самостоятельное создание, которое уже подтвердили в первой работе", reflection)
         self.assertNotIn("значок", reflection)
         self.assertIn("Не нужно открывать новое назначение только ради этой записи", reflection)
+
+    def test_safety_branch_does_not_capture_normal_route(self) -> None:
+        check, source = self.text[8], self.text[9]
+        start = check.index("Если при редактировании нарушили правила безопасности:")
+        ordinary = check.index("Если правила безопасности соблюдены, возвращаться к шагу 8 только ради этой проверки не нужно")
+        branch = check[start:ordinary]
+        self.assertIn("Если такой работы нет, вернитесь к шагу 8", branch)
+        self.assertIn("для оценки выберите именно эту пару", branch)
+        self.assertLess(ordinary, check.index("Сначала определите, какую работу будете оценивать"))
+        self.assertNotIn("Иначе продолжайте работу в шаге 8", check)
+        self.assertIn("при выполнении той работы, которую оцениваете, вы соблюдали правила безопасной передачи файлов", source)
+
+    def test_choose_pair_before_comparison_and_answer(self) -> None:
+        check, reflection = self.text[8], self.text[11]
+        for stage, compare, record in (
+            (check, "Откройте выбранные две версии", "Если ещё не отправляли ответ"),
+            (reflection, "Если выбранные две версии сохранены", "Коротко запишите:"),
+        ):
+            self.assertLess(stage.index("сохранили её вместе с исходной картинкой и сравнили их, выберите эту пару"), stage.index(compare))
+            self.assertLess(stage.index(compare), stage.index(record))
+            self.assertIn("самостоятельное редактирование пока не подтверждено", stage)
+
+    def test_unsafe_failure_precedes_retry(self) -> None:
+        for i, retry in (
+            (3, "Если нет, доработайте свой запрос"),
+            (7, "при разовом сбое попробуйте ещё раз"),
+            (9, "Если нет, доработайте свой запрос"),
+            (10, "при разовом сбое попробуйте снова"),
+        ):
+            self.assertLess(self.text[i].index("остановите небезопасную работу"), self.text[i].index(retry))
+        self.assertLess(self.text[4].index("Остановите небезопасную работу"), self.text[4].index("Если подходящая картинка ещё не создана"))
 
     def test_optional_form_has_no_preset_success(self) -> None:
         form = (ROOT / "05_assets/M05/M05-L02/M05-L02-A02.md").read_text(encoding="utf-8")
