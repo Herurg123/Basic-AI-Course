@@ -55,7 +55,7 @@ class M05L02ApprovedRecoveryTests(unittest.TestCase):
         self.assertNotIn("маленький квадратный значок", source)
         self.assertIn("маленький квадратный значок", retry)
         self.assertIn("широкую картинку из шага 10", retry)
-        self.assertIn("третьего обязательного задания", retry)
+        self.assertIn("третьей обязательной задачи", retry)
         self.assertIn("сохраните исходную картинку и запись", retry)
         self.assertIn("Ничего дополнительно отправлять в ИИ или писать в Stepik не нужно", reflection)
         self.assertIn("К прежним ответам в шагах 5 и 9 не возвращайтесь", reflection)
@@ -75,10 +75,10 @@ class M05L02ApprovedRecoveryTests(unittest.TestCase):
         self.assertIn("Сейчас ни один доступный сервис не позволяет бесплатно изменять картинки", help_step)
         self.assertIn("но именно выбранное вами изменение выполнить нельзя", help_step)
         self.assertIn("не просто разовый сбой", source)
-        self.assertIn("Если не работает только редактирование", source)
+        self.assertIn("Если картинки можно создавать и сохранять, но редактирование пока недоступно", source)
         self.assertIn("Но если вам ещё нужно самостоятельно создать подходящую картинку", source)
-        self.assertIn("сделайте сейчас хотя бы создание", source)
-        self.assertIn("картинку, а когда редактирование снова станет доступно, продолжите с шага 11", source)
+        self.assertIn("создайте и сохраните новую картинку сейчас", source)
+        self.assertIn("продолжите с шага 11, когда оно снова станет доступно", source)
 
     def test_record_destination_before_questions_and_new_choices(self) -> None:
         check, retry = self.text[8], self.text[10]
@@ -92,12 +92,49 @@ class M05L02ApprovedRecoveryTests(unittest.TestCase):
             self.assertIn("не проверили его безопасность до", stage)
         self.assertIn("Если сервис вместо изменения вашей картинки создал похожую с нуля", retry)
         self.assertIn("Если вторая картинка создана с нуля", reflection)
-        self.assertIn("Если новой передачи файла не было", reflection)
+        self.assertIn("Если файл не отправляли, такая проверка не нужна", reflection)
 
     def test_previous_practice_is_real_link_not_promised_solution(self) -> None:
         for i in (5, 10):
             self.assertIn("https://stepik.org/lesson/2591724/step/3", self.text[i])
             self.assertNotIn("разобранному примеру прошлого урока", self.text[i])
+
+    def test_followup_edit_uses_selected_version(self) -> None:
+        help_step, edit, check, retry = self.text[6], self.text[7], self.text[8], self.text[10]
+        self.assertIn("какую сохранённую версию хотите менять", help_step)
+        self.assertIn("выберите ту сохранённую версию этой же картинки, которую указали в заметке", edit)
+        self.assertIn("используйте запись о новом изменении", edit)
+        self.assertIn("Укажите в заметке, какую сохранённую версию будете менять", check)
+        self.assertIn("При дальнейшей доработке выберите сохранённую версию этой же картинки", retry)
+
+    def test_safety_before_comparison_or_new_action(self) -> None:
+        check, reflection = self.text[8], self.text[11]
+        self.assertLess(check.index("остановите небезопасную работу"), check.index("Если ещё не отправляли ответ"))
+        self.assertLess(check.index("остановите небезопасную работу"), check.index("Можно доработать ту же картинку"))
+        self.assertLess(reflection.index("остановите небезопасную работу"), reflection.index("Что получилось при создании картинки"))
+        self.assertIn("Успешная самостоятельная работа, которую вы выполнили отдельно и безопасно, от этого не отменяется", reflection)
+
+    def test_evaluated_version_not_only_changes_that_improve(self) -> None:
+        check, source, retry, reflection = self.text[8:12]
+        for stage in (check, source, retry, reflection):
+            self.assertIn("все существенные изменения", stage)
+            self.assertRegex(stage, r"в (?:той )?версии")
+        self.assertIn("существенное изменение, выбранное за вас, и отдельной успешной самостоятельной работы у вас нет", source)
+        self.assertIn("если вы сохранили и сравнили исходную и самостоятельно изменённую версии", source)
+        self.assertNotIn("все изменения, от которых зависит улучшение", source)
+        self.assertNotIn("изменение, от которого зависит успех", reflection)
+
+    def test_exhausted_creation_exit_and_early_reveal(self) -> None:
+        source, retry, reflection = self.text[9:12]
+        self.assertIn("переходите к шагу 12, не открывая шаг 11", source)
+        self.assertLess(source.index("переходите к шагу 12, не открывая шаг 11"), source.index("Если вы справляетесь самостоятельно"))
+        self.assertIn("переходите к шагу 12: это была тренировка", retry)
+        self.assertIn("эта новая попытка не подтверждает самостоятельное создание и редактирование", retry)
+        self.assertIn("новая цель не повлияла на эту работу", reflection)
+        self.assertIn("Такая работа не подтверждает самостоятельное создание в новой задаче", reflection)
+        self.assertIn("Не отменяйте самостоятельное создание, которое уже подтвердили в первой работе", reflection)
+        self.assertNotIn("значок", reflection)
+        self.assertIn("Не нужно открывать новое назначение только ради этой записи", reflection)
 
     def test_optional_form_has_no_preset_success(self) -> None:
         form = (ROOT / "05_assets/M05/M05-L02/M05-L02-A02.md").read_text(encoding="utf-8")
