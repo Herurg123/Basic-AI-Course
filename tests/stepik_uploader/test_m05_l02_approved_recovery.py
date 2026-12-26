@@ -49,7 +49,7 @@ class M05L02ApprovedRecoveryTests(unittest.TestCase):
         self.assertIn("не отвечайте на вопросы о результате, которого пока нет", check)
         self.assertIn("в целом заметно лучше подходит", check)
         self.assertIn("Пропустите шаги 10–11", source)
-        self.assertIn("новая задача не поможет", source)
+        self.assertIn("новая задача не решит проблему с редактированием", source)
         self.assertIn("Точно подбирать соотношение сторон не нужно", source)
         self.assertIn("Не открывайте шаг 11, пока не сохраните", source)
         self.assertNotIn("маленький квадратный значок", source)
