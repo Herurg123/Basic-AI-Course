@@ -27,7 +27,7 @@ class M05L02ApprovedRecoveryTests(unittest.TestCase):
         self.assertIn("подходит ли созданная картинка для первой публикации", generation)
         self.assertIn("Сохраните подходящую картинку на своём устройстве", generation)
         self.assertIn("Оставьте собственный запрос в чате", generation)
-        self.assertIn("эта работа остаётся тренировкой", generation)
+        self.assertIn("это была тренировка", generation)
 
     def test_source_and_help_boundary(self) -> None:
         choice, help_step, edit = self.text[5:8]
@@ -46,7 +46,7 @@ class M05L02ApprovedRecoveryTests(unittest.TestCase):
     def test_negative_result_and_separate_recovery(self) -> None:
         check, source, retry, reflection = self.text[8:12]
         self.assertIn("осталась такой же или стала хуже", check)
-        self.assertIn("не заполняйте пункты о несуществующем результате", check)
+        self.assertIn("не отвечайте на вопросы о результате, которого пока нет", check)
         self.assertIn("в целом заметно лучше подходит", check)
         self.assertIn("Пропустите шаги 10–11", source)
         self.assertIn("новая задача не поможет", source)
@@ -55,19 +55,19 @@ class M05L02ApprovedRecoveryTests(unittest.TestCase):
         self.assertNotIn("маленький квадратный значок", source)
         self.assertIn("маленький квадратный значок", retry)
         self.assertIn("широкую картинку из шага 10", retry)
-        self.assertIn("начинать третью задачу не нужно", retry)
+        self.assertIn("третью задачу выполнять не нужно", retry)
         self.assertIn("сохраните исходную картинку и запись", retry)
         self.assertIn("Ничего дополнительно отправлять в ИИ или писать в Stepik не нужно", reflection)
         self.assertIn("К прежним ответам в шагах 5 и 9 не возвращайтесь", reflection)
 
     def test_recovery_includes_own_requirements_not_only_own_words(self) -> None:
         generation, source = self.text[3], self.text[9]
-        self.assertIn("Просто переписать чужой запрос другими словами недостаточно", generation)
+        self.assertIn("Просто пересказать чужой запрос своими словами недостаточно", generation)
         skip = source.split("Новая попытка нужна, если:", 1)[0]
         reasons = source.split("Новая попытка нужна, если:", 1)[1]
         self.assertIn("сами выбрали дополнительные требования, составили запрос", skip)
         self.assertIn("вам подсказали, какие дополнительные требования выбрать", reasons)
-        self.assertIn("повторить первую задачу без чужого решения", reasons)
+        self.assertIn("выполнить первую задачу самостоятельно, не опираясь на подсказку", reasons)
 
     def test_service_failure_branches_and_b7_independence(self) -> None:
         help_step, source = self.text[6], self.text[9]
@@ -75,22 +75,22 @@ class M05L02ApprovedRecoveryTests(unittest.TestCase):
         self.assertIn("Сейчас ни один доступный сервис не позволяет бесплатно изменять картинки", help_step)
         self.assertIn("но именно выбранное вами изменение выполнить нельзя", help_step)
         self.assertIn("не просто разовый сбой", source)
-        self.assertIn("Если картинки можно создавать и сохранять, но редактирование пока недоступно", source)
-        self.assertIn("Но если вам ещё нужно самостоятельно создать подходящую картинку", source)
-        self.assertIn("создайте и сохраните новую картинку сейчас", source)
+        self.assertIn("Если картинки можно создавать и сохранять, но нельзя редактировать", source)
+        self.assertIn("вы можете самостоятельно создать новую картинку сейчас, если первую задачу уже не получается выполнить без чужой подсказки или влияния новой цели", source)
+        self.assertIn("Сохраните её, а к редактированию вернитесь позже", source)
         self.assertIn("продолжите с шага 11, когда оно снова станет доступно", source)
 
     def test_record_destination_before_questions_and_new_choices(self) -> None:
         check, retry = self.text[8], self.text[10]
         self.assertLess(check.index("Если ответ уже отправлен"), check.index("что в первой картинке мешало"))
         self.assertIn("Если решите сделать ещё одно изменение, сами выберите его и запишите до помощи", check)
-        self.assertIn("Каждое новое изменение выбирайте сами и записывайте до помощи", retry)
+        self.assertIn("Каждое новое изменение выбирайте сами и записывайте до обращения за помощью", retry)
 
     def test_safety_and_real_edit_after_action(self) -> None:
         generation_check, check, retry, reflection = self.text[4], self.text[8], self.text[10], self.text[11]
         for stage in (generation_check, check, reflection):
             self.assertIn("не проверили его безопасность до", stage)
-        self.assertIn("Если сервис вместо изменения вашей картинки создал похожую с нуля", retry)
+        self.assertIn("Если сервис создал похожую картинку с нуля вместо редактирования вашей", retry)
         self.assertIn("Если вторая картинка создана с нуля", reflection)
         self.assertIn("Если файл не отправляли, такая проверка не нужна", reflection)
 
@@ -117,9 +117,9 @@ class M05L02ApprovedRecoveryTests(unittest.TestCase):
     def test_evaluated_version_not_only_changes_that_improve(self) -> None:
         check, source, retry, reflection = self.text[8:12]
         for stage in (check, source, retry, reflection):
-            self.assertIn("все существенные изменения", stage)
-            self.assertRegex(stage, r"в (?:той )?версии")
-        self.assertIn("существенное изменение, выбранное за вас, и отдельной успешной самостоятельной работы у вас нет", source)
+            self.assertRegex(stage, r"все (?:существенные|важные) изменения")
+            self.assertRegex(stage, r"в (?:(?:той|оцениваемой|этой) )?версии")
+        self.assertIn("хотя бы одно важное изменение в оцениваемой версии выбрали за вас, а другой успешно и самостоятельно изменённой версии у вас нет", source)
         self.assertIn("если вы сохранили и сравнили исходную и самостоятельно изменённую версии", source)
         self.assertNotIn("все изменения, от которых зависит улучшение", source)
         self.assertNotIn("изменение, от которого зависит успех", reflection)
@@ -131,8 +131,8 @@ class M05L02ApprovedRecoveryTests(unittest.TestCase):
         self.assertIn("переходите к шагу 12: это была тренировка", retry)
         self.assertIn("эта новая попытка не подтверждает самостоятельное создание и редактирование", retry)
         self.assertIn("новая цель не повлияла на эту работу", reflection)
-        self.assertIn("Такая работа не подтверждает самостоятельное создание в новой задаче", reflection)
-        self.assertIn("Не отменяйте самостоятельное создание, которое уже подтвердили в первой работе", reflection)
+        self.assertIn("новая попытка не показывает, что вы смогли создать картинку самостоятельно", reflection)
+        self.assertIn("Если при первой попытке вы уже сделали это сами, её результат остаётся в силе", reflection)
         self.assertNotIn("значок", reflection)
         self.assertIn("Не нужно открывать новое назначение только ради этой записи", reflection)
 
@@ -143,7 +143,7 @@ class M05L02ApprovedRecoveryTests(unittest.TestCase):
         branch = check[start:ordinary]
         self.assertIn("Если такой работы нет, вернитесь к шагу 8", branch)
         self.assertIn("для оценки выберите именно эту пару", branch)
-        self.assertLess(ordinary, check.index("Сначала определите, какую работу будете оценивать"))
+        self.assertLess(ordinary, check.index("Сначала выберите, какие две картинки будете сравнивать"))
         self.assertNotIn("Иначе продолжайте работу в шаге 8", check)
         self.assertIn("при выполнении той работы, которую оцениваете, вы соблюдали правила безопасной передачи файлов", source)
 
@@ -153,7 +153,8 @@ class M05L02ApprovedRecoveryTests(unittest.TestCase):
             (check, "Откройте выбранные две версии", "Если ещё не отправляли ответ"),
             (reflection, "Если выбранные две версии сохранены", "Коротко запишите:"),
         ):
-            self.assertLess(stage.index("сохранили её вместе с исходной картинкой и сравнили их, выберите эту пару"), stage.index(compare))
+            choice = ("сохранили её вместе с исходной и сравнили их, возьмите эту пару" if stage == check else "сохранили её вместе с исходной картинкой и сравнили их, выберите эту пару")
+            self.assertLess(stage.index(choice), stage.index(compare))
             self.assertLess(stage.index(compare), stage.index(record))
             self.assertIn("самостоятельное редактирование пока не подтверждено", stage)
 
@@ -165,7 +166,7 @@ class M05L02ApprovedRecoveryTests(unittest.TestCase):
             (10, "при разовом сбое попробуйте снова"),
         ):
             self.assertLess(self.text[i].index("остановите небезопасную работу"), self.text[i].index(retry))
-        self.assertLess(self.text[4].index("Остановите небезопасную работу"), self.text[4].index("Если подходящая картинка ещё не создана"))
+        self.assertLess(self.text[4].index("Остановите небезопасную работу"), self.text[4].index("Если подходящей сохранённой картинки пока нет"))
 
     def test_optional_form_has_no_preset_success(self) -> None:
         form = (ROOT / "05_assets/M05/M05-L02/M05-L02-A02.md").read_text(encoding="utf-8")
@@ -182,7 +183,7 @@ class M05L02ApprovedRecoveryTests(unittest.TestCase):
             lesson_id="M02-L02",
         )
         full = "\n".join(step.markdown for step in steps)
-        self.assertIn("Существенное условие связано с задачей: от него может зависеть, какой результат вам подойдёт.", full)
+        self.assertIn("Существенное условие — это обстоятельство, от которого зависит, какой результат вам подойдёт.", full)
         self.assertIn("Я не знаю, какую информацию мне нужно сообщить тебе для этой задачи.", full)
 
 

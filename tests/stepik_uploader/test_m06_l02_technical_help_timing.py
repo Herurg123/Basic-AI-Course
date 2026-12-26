@@ -19,9 +19,9 @@ class M06L02TechnicalHelpTimingTests(unittest.TestCase):
         verification = steps[2].markdown
         final = steps[-1].markdown
 
-        self.assertIn("как выполнить уже выбранное вычисление в калькуляторе", verification)
+        self.assertIn("вы уже решили, что вычислять, но не знаете, как ввести выражение в калькулятор", verification)
         self.assertIn("Как ввести это выражение в калькулятор?", verification)
-        self.assertIn("Когда механика понятна, выполните расчёт самостоятельно", verification)
+        self.assertIn("Когда разберётесь с калькулятором, выполните расчёт самостоятельно", verification)
         self.assertIn("Что взять с собой дальше", final)
         self.assertIn("какие числа вообще должны попасть в расчёт", final)
         self.assertNotIn("Если нужна техническая помощь", final)
