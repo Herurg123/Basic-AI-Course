@@ -18,8 +18,8 @@ class M04L03ReviewMaterialsLanguageTests(unittest.TestCase):
         )
         review = steps[3].markdown
 
-        self.assertIn("Свой материал, ИИ-чат и другие материалы", review)
-        self.assertIn("полученный результат, изменённая версия материала или ваша заметка", review)
+        self.assertIn("Сохраните у себя исходный материал, ИИ-чат", review)
+        self.assertIn("ответ ИИ, изменённую версию материала или заметку", review)
         self.assertNotIn("другие артефакты", review)
 
 

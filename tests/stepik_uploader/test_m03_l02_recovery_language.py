@@ -21,7 +21,7 @@ class M03L02RecoveryLanguageTests(unittest.TestCase):
         self.assertIn("Этот шаг нужен **не всем**", recovery)
         self.assertIn("до или во время работы", recovery)
         self.assertIn("вы открыли вопросы предыдущего шага", recovery)
-        self.assertIn("существует только в вашем объяснении сейчас", recovery)
+        self.assertIn("есть только в вашем нынешнем рассказе о задаче", recovery)
         self.assertIn("Если ничего из этого не произошло", recovery)
         self.assertNotIn("попытка стала тренировочной", recovery)
         self.assertNotIn("предыдущая попытка подтверждена", recovery)

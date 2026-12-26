@@ -19,7 +19,7 @@ class M03L02OpeningLanguageTests(unittest.TestCase):
         opening = steps[0].markdown
 
         self.assertIn(
-            "курс не будет заранее подсказывать, на что обратить внимание и что делать дальше",
+            "вам предстоит самим решить, на что обратить внимание и что делать дальше",
             opening,
         )
         self.assertNotIn("содержательной опоры", opening)

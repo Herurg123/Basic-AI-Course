@@ -15,7 +15,7 @@ class M01L02A01LanguageTests(unittest.TestCase):
         self.assertNotIn("M01-L02-A01", text)
         self.assertNotIn("контролируемый исходник", text)
         self.assertIn("вымышленный учебный материал", text)
-        self.assertIn("информацией в исходном тексте", text)
+        self.assertIn("с тем, что написано в тексте", text)
 
 
 if __name__ == "__main__":

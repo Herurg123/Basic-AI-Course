@@ -91,7 +91,7 @@ class B6SemanticRouteTests(unittest.TestCase):
         recovery = steps[6].text
         self.assertIn("до или во время работы", recovery)
         self.assertIn("можете рассказать только сейчас", recovery)
-        self.assertIn("Отсутствие специально подготовленной заранее записи", recovery)
+        self.assertIn("Не нужно повторять работу только потому, что вы заранее не сделали отдельную запись", recovery)
         self.assertIn("другую собственную небольшую реальную задачу", recovery)
         self.assertNotIn("/lesson/2591731/step/6", recovery)
         self.assertIn("не возвращайтесь к ответу в шаге 6", recovery)
