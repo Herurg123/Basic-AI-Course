@@ -18,7 +18,7 @@ class M06L01SourceLanguageTests(unittest.TestCase):
         )
         source_search = steps[3].markdown
 
-        self.assertIn("Найдите источник, который отвечает за нужную информацию", source_search)
+        self.assertIn("ищите источник, опубликованный тем, кто отвечает за эту информацию", source_search)
         self.assertIn("страницу самого продукта", source_search)
         self.assertIn("короткому тексту, который поисковик показывает рядом со ссылкой", source_search)
         self.assertIn("формулировкой поискового запроса", source_search)

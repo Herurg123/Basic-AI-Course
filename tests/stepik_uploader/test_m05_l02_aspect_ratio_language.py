@@ -20,7 +20,7 @@ class M05L02AspectRatioLanguageTests(unittest.TestCase):
 
         self.assertIn("примерно формата 16:9", recovery)
         self.assertIn("Точно подбирать соотношение сторон не нужно", recovery)
-        self.assertIn("широкая прямоугольная картинка", recovery)
+        self.assertIn("ширина заметно больше высоты", recovery)
 
 
 if __name__ == "__main__":

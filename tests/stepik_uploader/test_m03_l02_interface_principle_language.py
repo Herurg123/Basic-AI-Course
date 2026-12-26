@@ -19,7 +19,7 @@ class M03L02InterfacePrincipleLanguageTests(unittest.TestCase):
         check = steps[7].markdown
 
         self.assertIn("Опишите общий принцип своими словами", check)
-        self.assertIn("по смыслу одинаково в обоих ИИ-сервисах", check)
+        self.assertIn("какое действие можно выполнить в обоих ИИ-сервисах, даже если внешне оно выглядит по-разному", check)
         self.assertNotIn("Ответьте о переносе", check)
         self.assertNotIn("перенос навыка", check)
 

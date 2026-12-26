@@ -21,7 +21,7 @@ class M06L04TransferLanguageTests(unittest.TestCase):
 
         self.assertIn("Решите новую задачу в другой теме", task)
         self.assertIn("Объясните, как вы действовали в новой теме", check)
-        self.assertIn("использовали в этой новой теме", check)
+        self.assertIn("использовали, хотя сама тема была для вас новой", check)
         self.assertIn("использовать знакомый способ в новой ситуации", check)
         self.assertNotIn("Перенесите навык", task)
         self.assertNotIn("Объясните перенос", check)

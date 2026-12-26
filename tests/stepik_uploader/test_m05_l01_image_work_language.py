@@ -18,7 +18,7 @@ class M05L01ImageWorkLanguageTests(unittest.TestCase):
         )
         full = "\n".join(step.markdown for step in steps)
 
-        self.assertIn("сами начнёте создавать изображение в ИИ-сервисе", full)
+        self.assertIn("прежде чем создавать картинки с помощью ИИ, вы потренируетесь на двух готовых вариантах", full)
         self.assertIn("Что пригодится в следующем уроке", full)
         self.assertIn("До первого самостоятельного создания изображения", full)
         self.assertNotIn("живая генерация", full)

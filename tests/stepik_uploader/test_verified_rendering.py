@@ -183,8 +183,8 @@ class VerifiedRenderingTests(unittest.TestCase):
             asset_report=self.asset_report,
         )
         step2 = plan.rendered_steps[1].text
-        self.assertIn("<p>В самой карточке находятся <strong>исходные данные и подготовленный расчёт ИИ</strong>.", step2)
-        self.assertLess(step2.index("</blockquote>"), step2.index("После чтения самостоятельно выберите"))
+        self.assertIn("<p>Прочитайте <strong>исходные данные и расчёт ИИ</strong>.", step2)
+        self.assertLess(step2.index("</blockquote>"), step2.index("Сами выберите число или условие"))
         self.assertIn("<strong>Материал: Исходные данные и подготовленный расчёт</strong>", step2)
         self.assertIn("<blockquote>", step2)
         self.assertIn("</blockquote>", step2)
@@ -235,7 +235,7 @@ class VerifiedRenderingTests(unittest.TestCase):
         self.assertEqual(len(steps), 6)
         self.assertIn(binding.url, steps[1].text)
         self.assertEqual(steps[4].block_name, "free-answer")
-        self.assertIn("В поле Stepik", steps[4].text)
+        self.assertIn("В поле ответа на Stepik", steps[4].text)
         self.assertIn("найденные сведения относятся к выбранному утверждению", steps[4].text)
         self.assertNotIn("будет доступен после verified materialization", "\n".join(step.text for step in steps))
 

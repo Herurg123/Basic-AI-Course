@@ -19,9 +19,9 @@ class M06L04ReviewLanguageTests(unittest.TestCase):
         review = steps[3].markdown
 
         self.assertIn("откройте сохранённые материалы своей работы", review)
-        self.assertIn("что в исходном ответе, переданном материале или видимых действиях сервиса", review)
+        self.assertIn("что в ответе ИИ, переданном материале или видимых действиях сервиса", review)
         self.assertIn("к какому выводу пришли", review)
-        self.assertIn("позднее объяснение не превращает в выполненное действие", review)
+        self.assertIn("нельзя описывать как выполненное то, чего во время работы вы не делали", review)
         self.assertIn("до или во время работы", review)
         self.assertNotIn("наблюдаемо", review)
         self.assertNotIn("существующий ранний след", review)

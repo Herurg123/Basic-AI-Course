@@ -23,7 +23,7 @@ class M06L04UnavailableSourceRecoveryTests(unittest.TestCase):
             recovery,
         )
         self.assertIn(
-            "Для каждой такой ситуации используйте соответствующий новый случай ниже",
+            "Для каждой задачи, которую нужно повторить, используйте новую ситуацию с тем же номером ниже",
             recovery,
         )
 
