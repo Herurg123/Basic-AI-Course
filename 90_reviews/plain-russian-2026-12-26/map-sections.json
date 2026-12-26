@@ -1,0 +1,36 @@
+{
+ "base": "6b3213323e1e05efd9ade4659381d3704ad3abd6",
+ "head": "ffc087d842d6f7990422b307a08ede73c71118f1",
+ "records": 3,
+ "applied": [
+  {
+   "id": 55,
+   "lesson": null,
+   "step": null,
+   "path": "04_course/README.md",
+   "line": 108,
+   "old": "### M01. Получите и проверьте первую пользу",
+   "new": "### M01. Получите первый полезный результат и проверьте его"
+  },
+  {
+   "id": 136,
+   "lesson": null,
+   "step": null,
+   "path": "04_course/README.md",
+   "line": 118,
+   "old": "### M03. Доведите ответ до подходящего",
+   "new": "### M03. Доработайте ответ ИИ"
+  },
+  {
+   "id": 239,
+   "lesson": null,
+   "step": null,
+   "path": "04_course/README.md",
+   "line": 129,
+   "old": "### M05. Перенесите доработку на изображение",
+   "new": "### M05. Научитесь дорабатывать изображения"
+  }
+ ],
+ "unresolved": [],
+ "scopeCounts": {}
+}
